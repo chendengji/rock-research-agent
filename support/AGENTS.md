@@ -86,6 +86,14 @@
    - 一切入库/OCR/去重流程的**临时工作区必须放在文献库之外或知识库自有目录**（如 `ROCK_PROJECT_ROOT/paper-raw/`、`.pi/`、独立临时目录），严禁在论文源目录内落地任何中间产物
    - 用户源 PDF 的移动/整理/去重由**用户自己**执行（此前 `_pending_ocr`、`.backup_duplicate` 是用户手动组织的，agent 不得代劳、不得再生成同类目录）
 
+9. **网安合规红线（公司网，与第 8 条并列最高优先级）**。本机在公司局域网，一切网络排查/操作必须合规、只读优先、最小必要：
+   - **不主动扫开放端口（硬红线）**：不扫描局域网/其他主机开放端口、不枚举他人共享（nmap、端口段扫描、批量 net view/共享枚举 = 横向探测，公司 EDR/网络审计必记录并可能触发网安告警）；**"看到"共享列表=正常浏览**，访问共享仅限对方已授权/本机已挂载（`net use` 有记录）
+   - **不改网络配置**：不修改 DNS/代理/防火墙/路由/网卡/hosts，除非用户明确授权且确认合规；DNS 查询会暴露"访问域名清单"给 DNS 服务器，改动前先说明影响
+   - **不安装/运行穿透·远控·代理类工具**：frp/ngrok/nps/v2ray/clash/shadowsocks/trojan/zerotier/tailscale/向日葵/TeamViewer 等；发现已装/在跑 → 只报告，处置须用户授权（提权需用户配合 UAC）
+   - **网络敏感信息保护**：本机 IP、共享路径、挂载盘、对外监听端口只用于向用户报告，不写日志/记忆/其他文件；凭据与密钥遵循第 3 条
+   - **只读排查优先**：健康检查一律用只读命令（netstat/ipconfig/route/arp/tasklist/reg query/Get-*）；变更（删自启/停进程/卸载/改配置）须用户明确授权，先记录原值、只做定向清理
+   - **发现风险只报告不擅动**：异常连接/监听/共享权限 → 描述风险与依据、给出选项，等用户决定；不自动修复、不扩散排查
+
 ## 项目结构
 
 **单项目全局结构**：`ROCK_PROJECT_ROOT` 环境变量指定唯一项目根，文献库与业务库同根。
@@ -317,7 +325,7 @@
 
 ## 技能参考
 
-你有 8 个技能，装在 `~/.pi/agent/packages/rock-research-agent/skills/` 下（随 rock-research-agent 包加载，不在 `~/.pi/agent/skills/`——该目录为空）。当用户的问题涉及以下领域时，主动加载对应的技能：
+技能分布（按 pi 架构）：7 个随 rock-research-agent 包加载（`~/.pi/agent/packages/rock-research-agent/skills/`）、`windows-automation` 随 windows-gui-automation 包加载、`scientific-writing` 是用户级技能（`~/.pi/agent/skills/`，pi 默认发现位置）。当用户的问题涉及以下领域时，主动加载对应的技能：
 
 | 技能 | 触发关键词 | 能力 |
 |------|---------|------|
@@ -328,6 +336,7 @@
 | `numerical-modeling` | FLAC3D / 3DEC / UDEC / FISH / DEM / FEM | 数值模拟脚本、建模、结果分析 |
 | `journal-search` | 找文献 / 最新研究 / 投稿选刊 / 期刊检索 | 26 刊分级清单 + CrossRef/OpenAlex/Semantic Scholar 检索 + 四维评分（期刊35/引用25/时效15/关键词25）+ 两阶段五步闭环（含引文雪球法） |
 | `paper-kmap` | 读论文 / 知识结构 / 脑图 / 批注回流 / 组会 PPT / 一页笔记 / 领域字典 / rockburst / fracture / tunnel / 判据 / triaxial | 论文→knowledge（LLM 自由归纳，只校验证据）→按知识拓扑选图（Mermaid→SVG）→批注重聚焦→组会/笔记 PPT；**读原文走本地文献库**（paper-raw/*.json 逐页全文，不碰 Zotero MCP、不复制 PDF），**批注回流（做PPT/笔记）才走 Zotero MCP** 读批注；领域字典子功能（岩爆/断裂力学/隧道/破坏准则/真三轴/AE/动态断裂/水弱化）可单独用 |
+| `scientific-writing` | 英文润色 / polish / translate / Introduction 写作 / 学术英语 | 中英混杂或稚嫩英文学术润色（POLISH/REWRITE/GENERATE 三模式），结构感知、语义保真、句式强度控制（用户级技能，不在包内） |
 | `windows-automation` | 桌面 / 浏览器 / 点击 / 输入 / 截图 / OCR / 窗口 / 文件对话框 / MCP | 用 windows-computer-use MCP（pywinauto）操作 Windows 桌面应用、Chrome/Edge 浏览器、文件对话框、截图与 OCR；任务导向配方 + 工具选择 + 安全规则 + 参数格式踩坑 |
 
 ## 环境与配置
