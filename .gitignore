@@ -49,3 +49,6 @@ Thumbs.db
 .trash-plot-skill/
 .trash-synapse-20261024/
 **/.trash-*/
+
+# 备份/临时文件（不打包，改动靠 git 历史）
+*.bak-*
