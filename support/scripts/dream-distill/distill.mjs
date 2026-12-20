@@ -223,7 +223,7 @@ async function callOnce(key, base, model, userContent, maxItems, timeoutSec) {
           { role: "user", content: userContent },
         ],
         temperature: 0.2,
-        max_tokens: 4000,
+        max_tokens: 8000,
       }),
       signal: ctrl.signal,
     });
@@ -265,7 +265,7 @@ try {
 
   const rawPath = argv._[0];
   const model = argv.flag.model || DEFAULT_MODEL;
-  const batchChars = Number(argv.flag["batch-chars"] || 40000);
+  const batchChars = Number(argv.flag["batch-chars"] || 20000);
   const maxItems = Number(argv.flag["max-items"] || 12);
   const minConf = Number(argv.flag["min-confidence"] || 0.7);
   const concurrency = Math.max(1, Math.min(4, Number(argv.flag.concurrency || 2)));
